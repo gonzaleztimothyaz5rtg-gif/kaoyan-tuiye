@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>急！腿爷考前机密文件，点开立刻签收！</title>
+  <meta name="description" content="经宇宙量子监测，现向腿爷紧急发放《2027强制上岸协议》与考前赛博木鱼外挂，点开立即生效！" />
+  <style>
+    :root {
+      --bg: #fff7eb;
+      --card: #ffffff;
+      --red: #d92d20;
+      --red-dark: #991b1b;
+      --gold: #f59e0b;
+      --gold-deep: #b45309;
+      --ink: #292524;
+      --muted: #78716c;
+      --border: #f0dfd0;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(180deg, #fff4e0 0%, #fffaf2 55%, #fef2f2 100%);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      touch-action: manipulation;
+    }
+
+    /* 礼花画布 */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* Act 1：强制签收弹窗 */
+    .gate-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: radial-gradient(circle at top, #7f1d1d 0%, #2a0a0a 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow: hidden;
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .gate-overlay.hidden {
+      opacity: 0;
+      transform: scale(1.06);
+      pointer-events: none;
+    }
+
+    .gate-doc {
+      width: 100%;
+      max-width: 410px;
+      background: #fffdf7;
+      border: 3px solid #dc2626;
+      border-radius: 22px;
+      padding: 24px 20px 26px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      position: relative;
+      text-align: center;
+    }
+
+    .red-header {
+      color: #dc2626;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      border-bottom: 2px solid #dc2626;
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+    }
+
+    .gate-title {
+      font-size: 22px;
+      font-weight: 900;
+      color: #1c1917;
+      margin: 0 0 10px;
+      line-height: 1.35;
+    }
+
+    .gate-badge {
+      display: inline-block;
+      background: #fef2f2;
+      color: #dc2626;
+      border: 1px dashed #f87171;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .gate-terms {
+      text-align: left;
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      border-radius: 14px;
+      padding: 13px 14px;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: #44403c;
+      margin-bottom: 18px;
+    }
+
+    .gate-terms p {
+      margin: 0 0 6px;
+    }
+
+    .gate-terms p:last-child {
+      margin-bottom: 0;
+    }
+
+    .gate-taunt {
+      min-height: 22px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #dc2626;
+      margin-bottom: 12px;
+    }
+
+    .gate-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: center;
+      position: relative;
+    }
+
+    .btn-accept {
+      width: 100%;
+      padding: 15px 18px;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #16a34a, #15803d);
+      color: #ffffff;
+      font-size: 17px;
+      font-weight: 800;
+      box-shadow: 0 10px 24px rgba(22, 163, 74, 0.35);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .btn-accept:active {
+      transform: scale(0.96);
+    }
+
+    .btn-escape {
+      padding: 10px 20px;
+      border-radius: 12px;
+      border: 1px solid #d6d3d1;
+      background: #f5f5f4;
+      color: #78716c;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.18s ease, left 0.18s ease, top 0.18s ease;
+      z-index: 1010;
+    }
+
+    .btn-escape.escaped {
+      position: fixed;
+    }
+
+    /* 主会场 */
+    .main-wrap {
+      max-width: 460px;
+      margin: 0 auto;
+      padding: 14px 15px 54px;
+      position: relative;
+    }
+
+    /* 弹幕层 */
+    .danmaku-stage {
+      position: relative;
+      height: 82px;
+      overflow: hidden;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #29150b 0%, #451a03 100%);
+      margin-bottom: 14px;
+      border: 1px solid #78350f;
+      box-shadow: 0 8px 20px rgba(120, 53, 15, 0.18);
+    }
+
+    .danmaku-item {
+      position: absolute;
+      white-space: nowrap;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #fef3c7;
+      left: 100%;
+      animation: flyLeft linear forwards;
+    }
+
+    @keyframes flyLeft {
+      from { transform: translateX(0); }
+      to { transform: translateX(-260vw); }
+    }
+
+    .danmaku-toggle {
+      position: absolute;
+      right: 8px;
+      bottom: 6px;
+      z-index: 5;
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(254, 243, 199, 0.35);
+      background: rgba(0, 0, 0, 0.45);
+      color: #fde68a;
+      cursor: pointer;
+    }
+
+    /* 通用卡片 */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 18px 16px;
+      margin-bottom: 15px;
+      box-shadow: 0 10px 28px rgba(180, 83, 9, 0.08);
+      position: relative;
+    }
+
+    .hero-card {
+      background: linear-gradient(155deg, #fffdf8 0%, #ffedd5 100%);
+      border: 2px solid #fb923c;
+      text-align: center;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: #dc2626;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+
+    .hero-title {
+      font-size: 24px;
+      font-weight: 900;
+      margin: 0 0 8px;
+      color: #1c1917;
+    }
+
+    .hero-sub {
+      font-size: 13.5px;
+      color: #7c2d12;
+      margin: 0 0 14px;
+      line-height: 1.55;
+    }
+
+    .diag-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .diag-box {
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid #fed7aa;
+      border-radius: 14px;
+      padding: 10px 6px;
+    }
+
+    .diag-val {
+      font-size: 14px;
+      font-weight: 900;
+      color: #c2410c;
+      margin-bottom: 3px;
+    }
+
+    .diag-lbl {
+      font-size: 11px;
+      color: #78716c;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #1c1917;
+      margin: 0;
+    }
+
+    .mini-btn {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid #e7d7c3;
+      background: #faf5ee;
+      color: #78695e;
+      cursor: pointer;
+    }
+
+    /* 赛博木鱼 */
+    .muyu-zone {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 8px 0 6px;
+    }
+
+    .muyu-counter {
+      font-size: 13px;
+      color: #9a3412;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .muyu-btn {
+      width: 158px;
+      height: 158px;
+      border-radius: 50%;
+      border: 3px solid #f59e0b;
+      background: radial-gradient(circle at 35% 30%, #fef3c7 0%, #fde68a 45%, #f59e0b 100%);
+      box-shadow: 0 14px 30px rgba(245, 158, 11, 0.35), inset 0 4px 10px rgba(255, 255, 255, 0.7);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.08s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .muyu-btn.knock {
+      transform: scale(0.89);
+    }
+
+    .muyu-btn-text {
+      font-size: 12px;
+      font-weight: 800;
+      color: #78350f;
+      margin-top: 4px;
+    }
+
+    .float-merit {
+      position: absolute;
+      left: 50%;
+      top: 38%;
+      transform: translateX(-50%);
+      pointer-events: none;
+      font-size: 14px;
+      font-weight: 900;
+      color: #dc2626;
+      background: rgba(255, 251, 235, 0.94);
+      border: 1px solid #f59e0b;
+      padding: 4px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+      animation: floatUp 1.05s ease-out forwards;
+      z-index: 20;
+    }
+
+    @keyframes floatUp {
+      0% { opacity: 0; transform: translate(-50%, 6px) scale(0.85); }
+      18% { opacity: 1; transform: translate(-50%, -18px) scale(1.04); }
+      100% { opacity: 0; transform: translate(-50%, -76px) scale(0.96); }
+    }
+
+    .progress-wrap {
+      width: 100%;
+      margin-top: 14px;
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #78716c;
+      margin-bottom: 6px;
+    }
+
+    .progress-track {
+      height: 11px;
+      background: #f3e8d8;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #f59e0b, #ea580c, #dc2626);
+      transition: width 0.25s ease;
+    }
+
+    /* 玄学抽签 */
+    .fortune-stage {
+      text-align: center;
+    }
+
+    .shaker-cup {
+      font-size: 46px;
+      display: inline-block;
+      margin: 4px 0 8px;
+      transition: transform 0.1s;
+    }
+
+    .shaker-cup.shaking {
+      animation: shakeCup 0.14s infinite alternate;
+    }
+
+    @keyframes shakeCup {
+      from { transform: rotate(-16deg) scale(1.06); }
+      to { transform: rotate(16deg) scale(1.06); }
+    }
+
+    .btn-gold {
+      width: 100%;
+      padding: 13px 16px;
+      border: none;
+      border-radius: 15px;
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 800;
+      box-shadow: 0 8px 18px rgba(234, 88, 12, 0.26);
+      cursor: pointer;
+    }
+
+    .btn-gold:active {
+      transform: scale(0.97);
+    }
+
+    .fortune-result {
+      margin-top: 14px;
+      text-align: left;
+      background: linear-gradient(145deg, #fffbeb 0%, #fef2f2 100%);
+      border: 2px solid #f59e0b;
+      border-radius: 16px;
+      padding: 14px;
+      display: none;
+      animation: popIn 0.3s ease;
+    }
+
+    .fortune-result.show {
+      display: block;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .fortune-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .fortune-rank {
+      background: #dc2626;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .fortune-name {
+      font-size: 16px;
+      font-weight: 900;
+      color: #991b1b;
+    }
+
+    .fortune-text {
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: #44403c;
+      margin: 0 0 8px;
+    }
+
+    .fortune-yiji {
+      font-size: 12px;
+      color: #b45309;
+      background: rgba(255, 255, 255, 0.78);
+      padding: 7px 10px;
+      border-radius: 10px;
+    }
+
+    /* 拟录取通知书 */
+    .offer-btn {
+      width: 100%;
+      padding: 14px 16px;
+      border: none;
+      border-radius: 15px;
+      background: linear-gradient(135deg, #dc2626, #991b1b);
+      color: #fef3c7;
+      font-size: 16px;
+      font-weight: 900;
+      box-shadow: 0 10px 22px rgba(185, 28, 28, 0.3);
+      cursor: pointer;
+    }
+
+    .offer-letter {
+      display: none;
+      margin-top: 14px;
+      background: linear-gradient(160deg, #fffdf7 0%, #fef3c7 100%);
+      border: 3px double #b91c1c;
+      border-radius: 18px;
+      padding: 20px 18px;
+      position: relative;
+      overflow: hidden;
+      animation: popIn 0.35s ease;
+    }
+
+    .offer-letter.show {
+      display: block;
+    }
+
+    .offer-top {
+      text-align: center;
+      color: #b91c1c;
+      font-size: 19px;
+      font-weight: 900;
+      letter-spacing: 3px;
+      margin-bottom: 4px;
+    }
+
+    .offer-no {
+      text-align: center;
+      font-size: 11px;
+      color: #92400e;
+      margin-bottom: 14px;
+    }
+
+    .offer-body {
+      font-size: 14px;
+      line-height: 1.75;
+      color: #292524;
+      position: relative;
+      z-index: 2;
+    }
+
+    .offer-highlight {
+      color: #b91c1c;
+      font-weight: 900;
+      text-decoration: underline wavy #f59e0b;
+    }
+
+    .stamp {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      width: 96px;
+      height: 96px;
+      border: 3px solid rgba(220, 38, 38, 0.72);
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: rgba(220, 38, 38, 0.78);
+      font-weight: 900;
+      font-size: 11px;
+      text-align: center;
+      transform: rotate(-18deg);
+      pointer-events: none;
+      line-height: 1.25;
+      box-shadow: inset 0 0 0 2px rgba(220, 38, 38, 0.35);
+    }
+
+    .stamp-star {
+      font-size: 18px;
+      line-height: 1;
+      margin: 2px 0;
+    }
+
+    /* 走心反转彩蛋 */
+    .heart-toggle {
+      width: 100%;
+      padding: 12px;
+      border-radius: 14px;
+      border: 1px dashed #d97706;
+      background: #fffaf0;
+      color: #9a3412;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .heart-box {
+      display: none;
+      margin-top: 12px;
+      background: #fffdf9;
+      border-radius: 16px;
+      padding: 15px;
+      border: 1px solid #f0dfd0;
+      font-size: 14px;
+      line-height: 1.8;
+      color: #44403c;
+      animation: popIn 0.35s ease;
+    }
+
+    .heart-box.show {
+      display: block;
+    }
+
+    .checklist-strip {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #fef3c7;
+      color: #78350f;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: #a8a29e;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- Act 1: 强制上岸协议弹窗 -->
+  <div id="gateOverlay" class="gate-overlay">
+    <div class="gate-doc">
+      <div class="red-header">宇宙抽象考试院 · 考前特级红头文件</div>
+      <h1 class="gate-title">《<span class="bro-name">腿爷</span> 2027 强制上岸协议》</h1>
+      <div class="gate-badge">特急 · 考前不签不让走</div>
+
+      <div class="gate-terms">
+        <p><strong>第一条：</strong>经本院量子观测，<span class="bro-name">腿爷</span> 头发已掉够法定指标，今年必须一次性上岸，严禁二战。</p>
+        <p><strong>第二条：</strong>进考场后自动开启外挂——会做的全做对，不会做的顺手一蒙恰好命中标准答案。</p>
+        <p><strong>第三条：</strong>考场空调舒适、邻座绝不抖腿、监考老师慈眉善目，答题卡涂得比印刷体还标准。</p>
+        <p><strong>第四条：</strong>考完立马放飞自我，禁止复盘内耗，好兄弟的大餐已在路上了。</p>
+      </div>
+
+      <div id="gateTaunt" class="gate-taunt">请尊贵的准研究生立刻签字画押 👇</div>
+
+      <div class="gate-btns">
+        <button id="acceptBtn" class="btn-accept">遵旨！必须一战成硕 🔥</button>
+        <button id="escapeBtn" class="btn-escape">算了，我想躺平放弃</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 主会场 -->
+  <main class="main-wrap">
+    <!-- 抽象弹幕区 -->
+    <div id="danmakuStage" class="danmaku-stage">
+      <button id="danmakuToggle" class="danmaku-toggle">弹幕：开</button>
+    </div>
+
+    <!-- 顶部状态诊断 -->
+    <section class="card hero-card">
+      <div class="hero-tag">2027 考研专属外挂已生效</div>
+      <h2 class="hero-title"><span class="bro-name">腿爷</span>，考场由你接管！</h2>
+      <p class="hero-sub">协议已生效！别慌，这一年吃的苦已经全部兑换成考场隐形加分，现在只需要走个过场把研究生证领回家。</p>
+      <div class="diag-grid">
+        <div class="diag-box">
+          <div class="diag-val">微疯但稳</div>
+          <div class="diag-lbl">考前精神状态</div>
+        </div>
+        <div class="diag-box">
+          <div class="diag-val">99.98%</div>
+          <div class="diag-lbl">蒙题命中率</div>
+        </div>
+        <div class="diag-box">
+          <div class="diag-val">400+ 保底</div>
+          <div class="diag-lbl">玄学预估分</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 赛博木鱼 -->
+    <section class="card">
+      <div class="section-head">
+        <h3 class="section-title">赛博木鱼 · 替<span class="bro-name">腿爷</span>狂攒上岸功德</h3>
+        <button id="muteBtn" class="mini-btn">音效：开 🔊</button>
+      </div>
+      <div id="muyuZone" class="muyu-zone">
+        <div class="muyu-counter">
+          已攒上岸功德：<span id="meritCount">0</span> 点 · 预估额外加分：<span id="bonusScore">+0</span> 分
+        </div>
+        <button id="muyuBtn" class="muyu-btn" aria-label="敲击赛博木鱼">
+          <svg width="78" height="62" viewBox="0 0 120 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="60" cy="54" rx="48" ry="34" fill="#92400E" stroke="#451A03" stroke-width="4"/>
+            <ellipse cx="56" cy="48" rx="40" ry="26" fill="#B45309"/>
+            <path d="M22 58 C44 64, 78 64, 102 55" stroke="#451A03" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="88" cy="56" r="6" fill="#451A03"/>
+            <ellipse cx="46" cy="36" rx="14" ry="6" fill="#FDE68A" opacity="0.45"/>
+          </svg>
+          <span class="muyu-btn-text">猛敲木鱼 笃笃笃</span>
+        </button>
+
+        <div class="progress-wrap">
+          <div class="progress-top">
+            <span id="chargeLabel">敲满 10 下召唤「考神金光护体」</span>
+            <span id="chargePct">0%</span>
+          </div>
+          <div class="progress-track">
+            <div id="chargeFill" class="progress-fill"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 考前玄学抽签 -->
+    <section class="card">
+      <div class="section-head">
+        <h3 class="section-title">考前玄学签筒（100% 上上签）</h3>
+        <span style="font-size:12px;color:#b45309;">心诚则灵</span>
+      </div>
+      <div class="fortune-stage">
+        <div id="shakerCup" class="shaker-cup">🎋</div>
+        <button id="drawBtn" class="btn-gold">帮<span class="bro-name">腿爷</span>摇一发考场玄学签</button>
+        <div id="fortuneResult" class="fortune-result">
+          <div class="fortune-head">
+            <span id="fortuneName" class="fortune-name">蒙神附体签</span>
+            <span class="fortune-rank">大吉 · 上上签</span>
+          </div>
+          <p id="fortuneText" class="fortune-text"></p>
+          <div id="fortuneYiji" class="fortune-yiji"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 提前签收拟录取通知书 -->
+    <section class="card">
+      <div class="section-head">
+        <h3 class="section-title">提前查收 2027 拟录取通知书</h3>
+        <span style="font-size:12px;color:#dc2626;">已盖公章</span>
+      </div>
+      <button id="offerBtn" class="offer-btn">📜 点我提前签收录取通知书</button>
+
+      <div id="offerLetter" class="offer-letter">
+        <div class="offer-top">拟 录 取 通 知 书</div>
+        <div class="offer-no">编号：KY-2027-SHANGAN-001</div>
+        <div class="offer-body">
+          尊敬的 <span class="offer-highlight bro-name">腿爷</span> 同学：<br />
+          经宇宙上岸委员会（及你亲爱的好兄弟全票通过）严格评定，鉴于你过去一年熬过的夜、干掉的咖啡、背到发疯的笔记以及顽强的抗压精神，现正式通知你已被
+          <span class="offer-highlight">梦校理想专业（全日制高分上岸班）</span> 提前拟录取！<br />
+          请保持优雅姿态走入考场，把题目统统踩在脚下，考完速来报喜领庆功大餐！
+        </div>
+        <div class="stamp">
+          <span>宇宙上岸</span>
+          <span class="stamp-star">★</span>
+          <span>特批录取</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 兄弟走心彩蛋 -->
+    <section class="card">
+      <button id="heartBtn" class="heart-toggle">💌 别光笑了，点开看兄弟一句正经人话</button>
+      <div id="heartBox" class="heart-box">
+        <div>
+          抽象归抽象，说句走心的：<span class="bro-name">腿爷</span>，这一年看你顶着压力死磕到现在真的特别牛。走到考场门口这一步，你其实早就赢过一大半人了。
+        </div>
+        <div style="margin-top:8px;">
+          别想结果，也别怕有题不会——你不会的大家大概率也不会，把会的全拿下就是胜利！今晚早点睡，明天稳稳发挥，考完不管啥样兄弟请你狠狠搓一顿。<strong>祝我好兄弟一战成硕，金榜题名，顺顺利利！</strong>
+        </div>
+        <div style="margin-top:8px;text-align:right;font-weight:800;color:#9a3412;">
+          —— 永远挺你的 <span id="senderName">好兄弟</span>
+        </div>
+        <div class="checklist-strip">
+          出门最后核一遍：身份证 ✅ 准考证（多印两张）✅ 2B铅笔 ✅ 黑色签字笔 ✅ 橡皮 ✅ 小刀胶棒 ✅ 自信心 ✅
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">专供 <span class="bro-name">腿爷</span> 考前减压 · 祝 2027 一战成硕</div>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // 支持 URL 参数自定义：?bro=腿爷&from=你爹
+      var params = new URLSearchParams(window.location.search);
+      var broName = (params.get('bro') || '腿爷').trim().slice(0, 12) || '腿爷';
+      var senderName = (params.get('from') || '好兄弟').trim().slice(0, 12) || '好兄弟';
+
+      document.title = '急！' + broName + '考前机密文件，点开立刻签收！';
+      document.querySelectorAll('.bro-name').forEach(function (el) {
+        el.textContent = broName;
+      });
+      var senderEl = document.getElementById('senderName');
+      if (senderEl) senderEl.textContent = senderName;
+
+      // ========== 礼花粒子引擎 ==========
+      var canvas = document.getElementById('confettiCanvas');
+      var ctx = canvas.getContext('2d');
+      var particles = [];
+      var animId = null;
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+
+      function fireConfetti(count) {
+        var colors = ['#f59e0b', '#dc2626', '#16a34a', '#fbbf24', '#fb7185', '#38bdf8'];
+        var cx = window.innerWidth / 2;
+        var cy = window.innerHeight * 0.38;
+        for (var i = 0; i < (count || 65); i++) {
+          var angle = Math.random() * Math.PI * 2;
+          var speed = 3 + Math.random() * 9;
+          particles.push({
+            x: cx + (Math.random() - 0.5) * 80,
+            y: cy + (Math.random() - 0.5) * 40,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 4,
+            size: 5 + Math.random() * 6,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            rot: Math.random() * 360,
+            vrot: (Math.random() - 0.5) * 12,
+            life: 1
+          });
+        }
+        if (!animId) tickConfetti();
+      }
+
+      function tickConfetti() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles = particles.filter(function (p) { return p.life > 0.02; });
+        for (var i = 0; i < particles.length; i++) {
+          var p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.24;
+          p.rot += p.vrot;
+          p.life -= 0.014;
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.life);
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+          ctx.restore();
+        }
+        if (particles.length > 0) {
+          animId = requestAnimationFrame(tickConfetti);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          animId = null;
+        }
+      }
+
+      // ========== Web Audio 合成清脆木鱼音效 ==========
+      var audioCtx = null;
+      var muted = false;
+
+      function playWoodblock(highPitch) {
+        if (muted) return;
+        try {
+          var AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          if (!audioCtx) audioCtx = new AC();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+
+          var now = audioCtx.currentTime;
+          var osc = audioCtx.createOscillator();
+          var gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          var baseFreq = highPitch ? 820 : 520 + Math.random() * 60;
+          osc.frequency.setValueAtTime(baseFreq, now);
+          osc.frequency.exponentialRampToValueAtTime(baseFreq * 0.42, now + 0.11);
+
+          gain.gain.setValueAtTime(0.32, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.15);
+        } catch (_e) {}
+      }
+
+      // ========== Act 1: 逃跑按钮与签收 ==========
+      var gateOverlay = document.getElementById('gateOverlay');
+      var acceptBtn = document.getElementById('acceptBtn');
+      var escapeBtn = document.getElementById('escapeBtn');
+      var gateTaunt = document.getElementById('gateTaunt');
+      var escapeCount = 0;
+
+      var taunts = [
+        broName + '你手滑了吧？往哪点呢！',
+        '禁止退缩！' + broName + '的腿是用来大步上岸的，不是用来跑路的！',
+        '警告：再点我就报警说有人恶意放弃 400 分！',
+        '别挣扎了，这按钮已经连夜买了站票跑路！',
+        '行行行，按钮自己叛变了，点上面绿色大按钮！'
+      ];
+
+      function dodgeEscapeBtn(e) {
+        if (e) e.preventDefault();
+        if (escapeCount >= 5) {
+          acceptProtocol();
+          return;
+        }
+        gateTaunt.textContent = taunts[Math.min(escapeCount, taunts.length - 1)];
+        escapeCount += 1;
+
+        if (escapeCount >= 5) {
+          escapeBtn.classList.remove('escaped');
+          escapeBtn.style.left = '';
+          escapeBtn.style.top = '';
+          escapeBtn.textContent = '好吧，其实我也想一次上岸 🫡';
+          escapeBtn.style.background = '#dcfce7';
+          escapeBtn.style.color = '#15803d';
+          escapeBtn.style.borderColor = '#16a34a';
+          return;
+        }
+
+        escapeBtn.classList.add('escaped');
+        var bw = escapeBtn.offsetWidth || 160;
+        var bh = escapeBtn.offsetHeight || 42;
+        var maxX = Math.max(20, window.innerWidth - bw - 20);
+        var maxY = Math.max(20, window.innerHeight - bh - 30);
+        escapeBtn.style.left = Math.floor(10 + Math.random() * maxX) + 'px';
+        escapeBtn.style.top = Math.floor(15 + Math.random() * maxY) + 'px';
+      }
+
+      escapeBtn.addEventListener('touchstart', dodgeEscapeBtn, { passive: false });
+      escapeBtn.addEventListener('mouseenter', dodgeEscapeBtn);
+      escapeBtn.addEventListener('click', dodgeEscapeBtn);
+
+      function acceptProtocol() {
+        gateOverlay.classList.add('hidden');
+        playWoodblock(true);
+        fireConfetti(90);
+        startDanmaku();
+      }
+      acceptBtn.addEventListener('click', acceptProtocol);
+
+      // ========== Act 2: 抽象弹幕 ==========
+      var danmakuStage = document.getElementById('danmakuStage');
+      var danmakuToggle = document.getElementById('danmakuToggle');
+      var danmakuOn = true;
+      var danmakuTimer = null;
+      var danmakuPool = [
+        '恭迎 2027 级准研究生 ' + broName + ' 驾到！',
+        '不会的选 C，C 太多选 B，' + broName + ' 蒙的全对！',
+        '肖四原题加载中... 进度 99.9%',
+        broName + ' 提笔那一刻，阅卷老师已经开始鼓掌',
+        '禁止内耗！考完再发疯！',
+        '准考证+身份证带好，脑子记得顺手带上！',
+        '这题昨晚多看了一眼！直接秒杀！',
+        '英语阅读长难句自动汉化成功 ✅',
+        broName + ' 气场两米八，考场稳如老狗！',
+        '一次上岸，绝不给二战留任何机会！'
+      ];
+      var danmakuIdx = 0;
+
+      function spawnDanmaku() {
+        if (!danmakuOn) return;
+        var el = document.createElement('div');
+        el.className = 'danmaku-item';
+        el.textContent = danmakuPool[danmakuIdx % danmakuPool.length];
+        danmakuIdx += 1;
+        var lanes = [8, 30, 52];
+        el.style.top = lanes[danmakuIdx % lanes.length] + 'px';
+        var dur = 7.5 + Math.random() * 3.5;
+        el.style.animationDuration = dur + 's';
+        danmakuStage.appendChild(el);
+        setTimeout(function () {
+          if (el.parentNode) el.parentNode.removeChild(el);
+        }, dur * 1000 + 200);
+      }
+
+      function startDanmaku() {
+        if (danmakuTimer) return;
+        spawnDanmaku();
+        setTimeout(spawnDanmaku, 900);
+        danmakuTimer = setInterval(spawnDanmaku, 2200);
+      }
+
+      danmakuToggle.addEventListener('click', function () {
+        danmakuOn = !danmakuOn;
+        danmakuToggle.textContent = danmakuOn ? '弹幕：开' : '弹幕：关';
+        if (!danmakuOn) {
+          danmakuStage.querySelectorAll('.danmaku-item').forEach(function (n) { n.remove(); });
+        } else {
+          spawnDanmaku();
+        }
+      });
+
+      // ========== Act 3: 赛博木鱼 ==========
+      var muyuBtn = document.getElementById('muyuBtn');
+      var muyuZone = document.getElementById('muyuZone');
+      var meritCountEl = document.getElementById('meritCount');
+      var bonusScoreEl = document.getElementById('bonusScore');
+      var chargeFill = document.getElementById('chargeFill');
+      var chargePct = document.getElementById('chargePct');
+      var chargeLabel = document.getElementById('chargeLabel');
+      var muteBtn = document.getElementById('muteBtn');
+
+      var meritCount = 0;
+      var bonusScore = 0;
+      var superTriggered = false;
+
+      var meritTexts = [
+        { text: '政治 +2 · 肖四原题附体', score: 2 },
+        { text: '英语 +3 · 长难句秒变中文', score: 3 },
+        { text: '专业课 +5 · 考的全背过', score: 5 },
+        { text: '数学 +4 · 计算零失误', score: 4 },
+        { text: '蒙题 +6 · 闭眼涂中正解', score: 6 },
+        { text: '心态 +10 · 考场稳如老狗', score: 3 },
+        { text: broName + '气场 +88 · 稳赢！', score: 4 }
+      ];
+
+      muteBtn.addEventListener('click', function () {
+        muted = !muted;
+        muteBtn.textContent = muted ? '音效：关 🔇' : '音效：开 🔊';
+      });
+
+      muyuBtn.addEventListener('click', function () {
+        meritCount += 1;
+        var pick = meritTexts[Math.floor(Math.random() * meritTexts.length)];
+        bonusScore += pick.score;
+
+        meritCountEl.textContent = String(meritCount);
+        bonusScoreEl.textContent = '+' + bonusScore;
+
+        muyuBtn.classList.remove('knock');
+        void muyuBtn.offsetWidth;
+        muyuBtn.classList.add('knock');
+        setTimeout(function () { muyuBtn.classList.remove('knock'); }, 90);
+
+        playWoodblock(meritCount % 10 === 0);
+
+        var tag = document.createElement('div');
+        tag.className = 'float-merit';
+        tag.textContent = pick.text;
+        muyuZone.appendChild(tag);
+        setTimeout(function () {
+          if (tag.parentNode) tag.parentNode.removeChild(tag);
+        }, 1050);
+
+        var pct = Math.min(100, meritCount * 10);
+        chargeFill.style.width = pct + '%';
+        chargePct.textContent = pct + '%';
+
+        if (meritCount >= 10 && !superTriggered) {
+          superTriggered = true;
+          chargeLabel.textContent = '✨ 考神金光护体已满格！' + broName + '无敌了！';
+          fireConfetti(110);
+        }
+      });
+
+      // ========== Act 4: 玄学抽签 ==========
+      var drawBtn = document.getElementById('drawBtn');
+      var shakerCup = document.getElementById('shakerCup');
+      var fortuneResult = document.getElementById('fortuneResult');
+      var fortuneName = document.getElementById('fortuneName');
+      var fortuneText = document.getElementById('fortuneText');
+      var fortuneYiji = document.getElementById('fortuneYiji');
+      var drawing = false;
+      var lastFortuneIdx = -1;
+
+      var fortunes = [
+        {
+          name: '第一签 · 蒙神附体签',
+          text: '遇到拿不准的选择题别死磕，深呼吸三秒相信第一直觉——你的右手比大脑更懂出题老头的心思！',
+          yiji: '宜：相信第一眼直觉 · 忌：交卷前五分钟把对的改成错的'
+        },
+        {
+          name: '第二签 · 肖老显灵签',
+          text: '大题一瞬间卡壳不要慌，把背过的核心词像撒孜然一样条理清晰地铺满答题卡，字迹工整直接高分拿下！',
+          yiji: '宜：分点作答写满格 · 忌：大片留白交白卷'
+        },
+        {
+          name: '第三签 · 阅卷狂喜签',
+          text: '玄学保佑：' + broName + '的卷子恰好排在一份天书卷子后面，阅卷老师瞬间如沐春风，笔尖一滑多给 15 分！',
+          yiji: '宜：卷面清爽字迹稳 · 忌：自己吓自己'
+        },
+        {
+          name: '第四签 · 顺风顺水签',
+          text: '考场温度刚刚好、桌椅不摇晃、邻座不抖腿不叹气，' + broName + '全程丝滑下笔，提前十分钟优雅检查完！',
+          yiji: '宜：早睡早起喝温水 · 忌：考完一科立刻对答案'
+        },
+        {
+          name: '第五签 · 原题重现签',
+          text: '翻开试卷第一页瞬间瞳孔地震——这怎么全是我考前最后两天随手扫过的原题和套路？！稳了！',
+          yiji: '宜：稳住嘴角别笑出声 · 忌：掉以轻心漏看题干'
+        }
+      ];
+
+      drawBtn.addEventListener('click', function () {
+        if (drawing) return;
+        drawing = true;
+        drawBtn.textContent = '正在向考神建立 5G 连接...';
+        shakerCup.classList.add('shaking');
+        fortuneResult.classList.remove('show');
+        playWoodblock(false);
+
+        setTimeout(function () {
+          shakerCup.classList.remove('shaking');
+          var idx = Math.floor(Math.random() * fortunes.length);
+          if (idx === lastFortuneIdx) idx = (idx + 1) % fortunes.length;
+          lastFortuneIdx = idx;
+          var f = fortunes[idx];
+          fortuneName.textContent = f.name;
+          fortuneText.textContent = f.text;
+          fortuneYiji.textContent = f.yiji;
+          fortuneResult.classList.add('show');
+          drawBtn.textContent = '不信邪？再替' + broName + '摇一签 🎋';
+          playWoodblock(true);
+          fireConfetti(45);
+          drawing = false;
+        }, 720);
+      });
+
+      // ========== Act 5: 拟录取通知书 & 走心彩蛋 ==========
+      var offerBtn = document.getElementById('offerBtn');
+      var offerLetter = document.getElementById('offerLetter');
+      offerBtn.addEventListener('click', function () {
+        var shown = offerLetter.classList.toggle('show');
+        if (shown) {
+          offerBtn.textContent = '🎉 拟录取通知书已盖章生效（点击收起）';
+          playWoodblock(true);
+          fireConfetti(100);
+        } else {
+          offerBtn.textContent = '📜 点我提前签收录取通知书';
+        }
+      });
+
+      var heartBtn = document.getElementById('heartBtn');
+      var heartBox = document.getElementById('heartBox');
+      heartBtn.addEventListener('click', function () {
+        var shown = heartBox.classList.toggle('show');
+        heartBtn.textContent = shown ? '❤️ 收起（考完记得约大餐！）' : '💌 别光笑了，点开看兄弟一句正经人话';
+        if (shown) fireConfetti(50);
+      });
+    })();
+  </script>
+</body>
+</html>
